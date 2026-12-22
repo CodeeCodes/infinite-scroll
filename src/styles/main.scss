@@ -1,28 +1,52 @@
-@charset 'utf-8';
-
-html,
+:root {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
-  font-family: "Source Code Pro", monospace;
-  color: #323232;
-  height: 100vh;
-  box-sizing: border-box;
-  background-color: #e7ecef;
-  background: fixed;
-
+  background: #101418;
+  color: #eef2f5;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+h1 {
+  margin: 0 0 24px;
+  font-size: clamp(36px, 6vw, 56px);
+  line-height: 1.05;
+}
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 24px 16px;
   a {
+    color: #b9c4cd;
     text-decoration: none;
-    color: #323232;
+    &:hover {
+      color: white;
+    }
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    background: #232b33;
   }
 }
-#root {
-  background-color: white;
+button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #eef2f5;
+  color: #101418;
+  font: inherit;
+  font-weight: 600;
 }
-
-/* Enforces border-box for whole site */
-*,
-*:before,
-*:after {
-  box-sizing: inherit;
-}
-@import "./partials/infinite";
